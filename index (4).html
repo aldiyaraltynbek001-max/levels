@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10-сынып Геометрия — Перпендикулярлық белгісі</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100vh;background:#1e1b4b linear-gradient(135deg,#1e1b4b,#312e81 50%,#4c1d95);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:760px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:32px;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+.badge{display:inline-block;background:rgba(99,102,241,.35);border:1px solid rgba(165,180,252,.4);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:12px}
+h1{margin:0 0 8px;font-size:26px;line-height:1.3}
+.sub{color:#c7d2fe;margin:0 0 24px;font-size:15px;line-height:1.5}
+.top{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:600;font-size:14px}
+.pw{height:8px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.pb{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a855f7,#f472b6);transition:width .35s}
+.cat{font-size:14px;color:#93c5fd;font-weight:700;margin-bottom:8px}
+.qt{font-size:21px;font-weight:700;line-height:1.45;margin-bottom:18px}
+.fig{background:rgba(15,23,42,.45);border-radius:16px;padding:8px;margin-bottom:18px;text-align:center}
+.fig svg{max-width:100%;height:auto;max-height:190px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.card{padding:20px}.qt{font-size:18px}}
+button{font:inherit}
+.opt{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;color:#fff;font-size:16px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;transition:transform .2s,background .2s,border-color .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.18);border-color:#a5b4fc}
+.opt:disabled{cursor:default;color:#fff}
+.key{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.16);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.opt.ok{background:rgba(16,185,129,.28);border-color:#34d399}
+.opt.bad{background:rgba(239,68,68,.28);border-color:#f87171}
+.opt.ref{background:rgba(99,102,241,.35);border-color:#818cf8}
+.fb{margin-top:18px;padding:14px 18px;border-radius:16px;background:rgba(15,23,42,.55);border-left:4px solid #38bdf8;line-height:1.5;font-size:15px;display:none}
+.act{margin-top:20px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border:0;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fde68a;outline-offset:2px}
+.res{text-align:center}
+.big{font-size:46px;font-weight:800;color:#34d399;margin:10px 0}
+.sum{text-align:left;margin:18px 0;display:flex;flex-direction:column;gap:10px}
+.si{background:rgba(255,255,255,.07);padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.45}
+input[type=text]{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:15px}
+textarea{width:100%;height:110px;margin-top:10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.6);color:#fff;padding:10px;font-size:13px;display:none}
+.ln{display:flex;gap:10px;align-items:center;margin:0 0 20px;font-size:14px;color:#e0e7ff}
+.sound{background:none;border:0;color:#c7d2fe;cursor:pointer;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="start">
+    <div class="badge">10-СЫНЫП • ГЕОМЕТРИЯ</div>
+    <h1>Түзу мен жазықтықтың перпендикулярлық белгісі</h1>
+    <p class="sub">Интерактивті ойын: 8 сұрақ (теория, есеп, кеңістік) және соңында рефлексия. Әр сұрақтан кейін түсіндірме шығады.</p>
+    <label for="nm" style="display:block;margin-bottom:8px;font-weight:600;color:#e0e7ff">Оқушының аты-жөні (міндетті емес):</label>
+    <input id="nm" type="text" placeholder="Мысалы: Аружан, 10-А сынып" autocomplete="off">
+    <div class="act" style="justify-content:flex-start"><button class="btn" id="go">Ойынды бастау ▶</button></div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="top"><span id="cnt"></span><span id="sc"></span></div>
+    <div class="pw"><div class="pb" id="pb"></div></div>
+    <div class="cat" id="cat"></div>
+    <div class="qt" id="qt"></div>
+    <div class="fig" id="fig" hidden></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="act">
+      <button class="sound" id="snd" aria-pressed="true">🔊 Дыбыс қосулы</button>
+      <button class="btn" id="nx" hidden>Келесі сұрақ ➔</button>
+    </div>
+  </section>
+
+  <section id="end" class="res" hidden>
+    <div class="badge">ОЙЫН АЯҚТАЛДЫ</div>
+    <h1 id="rt"></h1>
+    <div class="big" id="fs"></div>
+    <p class="sub" id="rc"></p>
+    <div class="sum" id="sm"></div>
+    <div class="act" style="justify-content:center">
+      <button class="btn alt" id="cp">Нәтижені көшіру (мұғалімге)</button>
+      <button class="btn" id="rs">Қайта ойнау ↻</button>
+    </div>
+    <textarea id="ta" readonly aria-label="Нәтиже мәтіні"></textarea>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const S='stroke="#e0e7ff" stroke-width="2" fill="none"';
+// Сызба: SA ⊥ (ABC), S — үстінде
+function pyr(sa,other){
+  return `<svg viewBox="0 0 300 190" role="img" aria-label="SA жазықтыққа перпендикуляр">
+  <polygon points="40,160 190,160 260,120 110,120" fill="rgba(99,102,241,.25)" ${S}/>
+  <line x1="40" y1="160" x2="40" y2="30" stroke="#34d399" stroke-width="3"/>
+  <line x1="40" y1="30" x2="190" y2="160" ${S} stroke-dasharray="0"/>
+  <path d="M40 148h12v12" ${S}/>
+  <g fill="#fff" font-size="15" font-weight="700"><text x="24" y="26">S</text><text x="26" y="176">A</text><text x="192" y="178">C</text><text x="262" y="124">B</text><text x="96" y="114">D</text></g>
+  <g fill="#fde68a" font-size="13"><text x="46" y="100">${sa}</text><text x="105" y="178">${other}</text></g></svg>`;
+}
+const cube=`<svg viewBox="0 0 300 190" role="img" aria-label="Куб ABCDA1B1C1D1">
+  <g ${S}><rect x="40" y="70" width="110" height="100"/><rect x="100" y="25" width="110" height="100"/>
+  <line x1="40" y1="70" x2="100" y2="25"/><line x1="150" y1="70" x2="210" y2="25"/><line x1="150" y1="170" x2="210" y2="125"/><line x1="40" y1="170" x2="100" y2="125" stroke-dasharray="5 4"/></g>
+  <g fill="#fff" font-size="14" font-weight="700"><text x="24" y="182">A</text><text x="154" y="186">B</text><text x="214" y="136">C</text><text x="84" y="140">D</text>
+  <text x="22" y="68">A₁</text><text x="152" y="64">B₁</text><text x="214" y="26">C₁</text><text x="82" y="22">D₁</text></g></svg>`;
+
+const Q=[
+ {c:"1-сұрақ • Теория",t:"Түзу мен жазықтықтың перпендикулярлық белгісі қалай тұжырымдалады?",
+  o:["Егер түзу жазықтықтағы кез келген бір түзуге перпендикуляр болса.","Егер түзу жазықтықтағы қиылысатын екі түзуге перпендикуляр болса.","Егер түзу жазықтықтағы екі параллель түзуге перпендикуляр болса.","Егер түзу жазықтықпен параллель болса."],a:1,
+  e:"Дұрыс жауап — B. Түзу жазықтықтағы қиылысатын екі түзуге перпендикуляр болса, ол осы жазықтыққа перпендикуляр болады."},
+ {c:"2-сұрақ • Түсіну",t:"Түзу жазықтықтағы екі параллель түзуге перпендикуляр болса, ол жазықтыққа міндетті түрде перпендикуляр бола ма?",
+  o:["Иә, әрқашан перпендикуляр болады.","Тек жазықтық квадрат болғанда.","Жоқ, бұл шарт жеткіліксіз.","Тек екі түзу тең болғанда."],a:2,
+  e:"Белгі үшін жазықтықтағы қиылысатын екі түзу қажет. Параллель түзулер бұл шартты орындамайды."},
+ {c:"3-сұрақ • Есеп",t:"SA ⊥ (ABC), SA = 6 см, AC = 8 см. SC кесіндісін табыңдар.",fig:pyr("6","8"),
+  o:["8 см","12 см","10 см","14 см"],a:2,
+  e:"SA ⊥ AC, сондықтан △SAC тікбұрышты. SC = √(6² + 8²) = √100 = 10 см."},
+ {c:"4-сұрақ • Кеңістік",t:"ABCDA₁B₁C₁D₁ кубында қай қыр ABCD жазықтығына перпендикуляр?",fig:cube,
+  o:["AB","BC","AA₁","AC"],a:2,
+  e:"AA₁ қыры табандағы AB және AD қиылысатын екі түзуіне перпендикуляр, сондықтан AA₁ ⊥ (ABCD)."},
+ {c:"5-сұрақ • Анықтама",t:"Егер түзу жазықтыққа перпендикуляр болса, ол осы жазықтықтағы қандай түзулермен перпендикуляр болады?",
+  o:["Тек бір түзумен","Тек екі түзумен","Тек параллель түзулермен","Жазықтықтағы кез келген түзумен"],a:3,
+  e:"Жазықтыққа перпендикуляр түзу осы жазықтықтағы кез келген түзуге перпендикуляр болады."},
+ {c:"6-сұрақ • Есеп",t:"SA ⊥ (ABC), SA = 12 см, AB = 5 см. SB кесіндісін табыңдар.",fig:pyr("12","AB = 5"),
+  o:["13 см","17 см","11 см","15 см"],a:0,
+  e:"SA ⊥ AB, △SAB тікбұрышты. SB = √(12² + 5²) = √169 = 13 см."},
+ {c:"7-сұрақ • Салдар",t:"Егер екі түзу бір жазықтыққа перпендикуляр болса, олар қалай орналасады?",
+  o:["Қиылысады","Айқас болады","Параллель болады","Перпендикуляр болады"],a:2,
+  e:"Бір жазықтыққа перпендикуляр екі түзу өзара параллель болады."},
+ {c:"8-сұрақ • Қолдану",t:"ABCD — тіктөртбұрыш, SA ⊥ (ABCD). SA мен CD түзулерінің арасындағы бұрыш неше градус?",
+  o:["0°","45°","60°","90°"],a:3,
+  e:"SA жазықтыққа перпендикуляр, сондықтан ондағы кез келген түзуге, соның ішінде CD-ға да перпендикуляр: 90°."},
+ {c:"9-сұрақ • Рефлексия",t:"Бүгінгі сабақта өзіңді қалай бағалайсың?",ref:true,
+  o:["1 – Тақырыпты түсінбедім.","2 – Тақырыпты жартылай түсіндім.","3 – Жақсы түсіндім, бірақ жаттығу қажет.","4 – Толық түсіндім, есептерді өз бетімше шығара аламын."],
+  e:"Шынайы бағалағаның үшін рақмет! Бұл қай жерді қайталау керегін түсінуге көмектеседі."}
+];
+const TOTAL=Q.filter(q=>!q.ref).length, K=["A","B","C","D"];
+let i=0,score=0,name="",log=[],cur=null,sound=true,ac=null;
+
+function tone(t){ if(!sound)return; try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);const n=ac.currentTime;
+ if(t==="win"){o.frequency.setValueAtTime(523,n);o.frequency.setValueAtTime(659,n+.1);o.frequency.setValueAtTime(784,n+.2)}
+ else if(t==="lose"){o.frequency.setValueAtTime(240,n);o.frequency.setValueAtTime(180,n+.15)} else o.frequency.setValueAtTime(440,n);
+ g.gain.setValueAtTime(.1,n);o.start();o.stop(n+.3)}catch(e){} }
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function show(id){["start","quiz","end"].forEach(s=>$(s).hidden=s!==id)}
+
+function start(){name=$("nm").value.trim();i=0;score=0;log=[];show("quiz");render()}
+function render(){
+  const q=Q[i];
+  $("cnt").textContent=`${i+1} / ${Q.length} сұрақ`;
+  $("sc").textContent=`Ұпай: ${score} / ${TOTAL}`;
+  $("pb").style.width=(i/Q.length*100)+"%";
+  $("cat").textContent=q.c; $("qt").textContent=q.t;
+  const f=$("fig"); f.hidden=!q.fig; f.innerHTML=q.fig||"";
+  $("fb").style.display="none"; $("nx").hidden=true;
+  $("nx").textContent=i===Q.length-1?"Нәтижені көру ★":"Келесі сұрақ ➔";
+  const items=q.o.map((t,k)=>({t,right:k===q.a}));
+  if(!q.ref)shuffle(items);
+  cur=items;
+  const box=$("opts"); box.innerHTML="";
+  items.forEach((it,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<span class="key">${K[k]}</span><span></span>`;
+    b.lastChild.textContent=it.t;
+    b.onclick=()=>pick(k,b);
+    box.appendChild(b);
+  });
+}
+function pick(k,btn){
+  const q=Q[i],bs=[...document.querySelectorAll(".opt")];
+  bs.forEach(b=>b.disabled=true);
+  $("fb").textContent=q.e;$("fb").style.display="block";
+  const chosen=`${K[k]}) ${cur[k].t}`;
+  if(q.ref){btn.classList.add("ref");tone("info");log.push({q:q.t,chosen,ref:true})}
+  else{
+    const ok=cur[k].right,ri=cur.findIndex(x=>x.right);
+    if(ok){score++;btn.classList.add("ok");tone("win")}
+    else{btn.classList.add("bad");bs[ri].classList.add("ok");tone("lose")}
+    $("sc").textContent=`Ұпай: ${score} / ${TOTAL}`;
+    log.push({q:q.t,chosen,right:`${K[ri]}) ${cur[ri].t}`,ok});
+  }
+  $("nx").hidden=false;$("nx").focus();
+}
+function next(){i++;i<Q.length?render():finish()}
+function finish(){
+  show("end");
+  $("rt").textContent=name?`${name}, нәтижеңіз дайын!`:"Нәтижеңіз дайын!";
+  $("fs").textContent=`${score} / ${TOTAL} ұпай`;
+  const r=score/TOTAL;
+  $("rc").textContent=r===1?"Керемет! Тақырыпты толық меңгердіңіз!":r>=.75?"Өте жақсы! Қателескен сұрақтарды қайталасаңыз, мінсіз болады.":r>=.5?"Жаман емес, бірақ перпендикулярлық белгісін тағы бір қайталаған жөн.":"Түсіндірмелерді қайта оқып, тағы бір рет ойнап көріңіз — бәрі түсінікті болады!";
+  const sm=$("sm");sm.innerHTML="";
+  log.forEach((l,n)=>{const d=document.createElement("div");d.className="si";
+    d.textContent=l.ref?`${n+1}-сұрақ (рефлексия): ${l.chosen}`:`${n+1}-сұрақ: ${l.ok?"✅ Дұрыс":"❌ Қате"} — Жауабың: ${l.chosen}${l.ok?"":" | Дұрыс жауап: "+l.right}`;
+    sm.appendChild(d)});
+  $("ta").style.display="none";
+}
+function copy(){
+  const t=`10-сынып, Геометрия: перпендикулярлық белгісі\nОқушы: ${name||"—"}\nҰпай: ${score} / ${TOTAL}\n`+log.map((l,n)=>`${n+1}) ${l.ref?"Рефлексия: "+l.chosen:(l.ok?"дұрыс":"қате")}`).join("\n");
+  const ta=$("ta");ta.value=t;ta.style.display="block";ta.select();
+  try{navigator.clipboard.writeText(t).then(()=>$("cp").textContent="Көшірілді ✓").catch(()=>{})}catch(e){}
+}
+$("go").onclick=start;$("nx").onclick=next;$("cp").onclick=copy;
+$("rs").onclick=()=>{$("cp").textContent="Нәтижені көшіру (мұғалімге)";show("start")};
+$("snd").onclick=()=>{sound=!sound;$("snd").setAttribute("aria-pressed",sound);$("snd").textContent=sound?"🔊 Дыбыс қосулы":"🔇 Дыбыс өшірулі"};
+</script>
+</body>
+</html>
