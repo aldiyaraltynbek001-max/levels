@@ -1,0 +1,213 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Перпендикулярлық есептер жинағы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@700&display=swap">
+<style>
+/* Layout: A4 жұмыс парағы — тақырып + ортақ шарт/сызба, одан кейін үш деңгейлік жолақ (белгі | есеп | критерий мен сызба | шешу) */
+:root {
+  --bg: #eef2f8;
+  --paper: #ffffff;
+  --ink: #16233a;
+  --muted: #55627a;
+  --line: #cfd8e6;
+  --accent: #2b5fb4;
+  --tint: #eef3fb;
+  --lvA: #1f7a5a;
+  --lvB: #2b5fb4;
+  --lvC: #7a4aa3;
+  --on-lv: #ffffff;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  --font-head: "PT Sans Narrow", "PT Sans", "Arial Narrow", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1424; --paper: #162036; --ink: #e6ecf7; --muted: #a3b0c8; --line: #2c3a57;
+    --accent: #7fa8ee; --tint: #1c2943; --lvA: #5cc4a0; --lvB: #7fa8ee; --lvC: #c19be0; --on-lv: #0d1424;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1424; --paper: #162036; --ink: #e6ecf7; --muted: #a3b0c8; --line: #2c3a57;
+  --accent: #7fa8ee; --tint: #1c2943; --lvA: #5cc4a0; --lvB: #7fa8ee; --lvC: #c19be0; --on-lv: #0d1424;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet {
+  max-width: 800px; margin: 0 auto; background: var(--paper);
+  border: 1px solid var(--line); padding: 22px 24px 18px;
+  display: grid; gap: 14px;
+}
+h1, h2, .badge, .tag { font-family: var(--font-head); }
+h1 { font-size: 27px; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 0 0 4px; }
+.who { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.who span { display: inline-flex; gap: 6px; align-items: flex-end; }
+.who i { display: inline-block; width: 120px; border-bottom: 1px solid var(--muted); height: 1em; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 18px; align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.given { background: var(--tint); padding: 9px 12px; margin-top: 10px; font-size: 14px; }
+.given b { font-family: var(--font-head); font-size: 15px; letter-spacing: .02em; }
+.fig { width: 100%; height: auto; display: block; }
+.fig .e { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.fig .h { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.fig .m { stroke: var(--accent); stroke-width: 1.2; fill: none; }
+.fig text { fill: var(--ink); font-family: var(--font-head); font-size: 14px; }
+.fig .n { fill: var(--muted); font-size: 11px; }
+
+.task { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.task:first-of-type { border-top: 0; padding-top: 0; }
+.badge { width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; background: var(--lv); color: var(--on-lv); line-height: 1; }
+.A { --lv: var(--lvA); } .B { --lv: var(--lvB); } .C { --lv: var(--lvC); }
+.body { min-width: 0; display: grid; gap: 7px; }
+h2 { margin: 0; font-size: 17px; color: var(--lv); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+h2 small { font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--muted); }
+.q { margin: 0; font-size: 15px; }
+.q em { font-style: normal; font-weight: 700; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12.5px; }
+.box { border: 1px solid var(--line); padding: 7px 10px; min-width: 0; }
+.box h3 { margin: 0 0 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--lv); font-family: var(--font-body); }
+.box p, .box ul { margin: 0; }
+.box ul { padding-left: 17px; }
+.ans { display: flex; align-items: flex-end; gap: 8px; font-size: 13px; color: var(--muted); }
+.ans i { flex: 1; border-bottom: 1px solid var(--muted); height: 1em; max-width: 260px; }
+.cstep { margin: 0; padding-left: 20px; font-size: 14px; display: grid; gap: 3px; }
+.cstep li::marker { color: var(--lv); font-weight: 700; }
+details { border: 1px dashed var(--lv); }
+summary { cursor: pointer; padding: 5px 10px; font-size: 13px; font-weight: 700; color: var(--lv); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "▾"; }
+details[open] summary::after { content: "▴"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sol { padding: 4px 12px 9px; font-size: 13.5px; border-top: 1px dashed var(--line); }
+.sol p { margin: 3px 0; }
+.sol .r { font-weight: 700; color: var(--lv); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 11.5px; color: var(--muted); border-top: 2px solid var(--ink); padding-top: 8px; }
+
+@media (max-width: 620px) {
+  .sheet { padding: 16px 14px; }
+  .head { grid-template-columns: 1fr; }
+  .fig { max-width: 220px; }
+  .meta { grid-template-columns: 1fr; }
+  .task { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; }
+  .badge { width: 34px; height: 34px; font-size: 21px; }
+}
+@page { size: A4; margin: 9mm; }
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #fff; --paper: #fff; --ink: #111a2c; --muted: #4a566c; --line: #b9c3d3; --accent: #2b5fb4;
+    --tint: #eef3fb; --lvA: #1f7a5a; --lvB: #2b5fb4; --lvC: #7a4aa3; --on-lv: #fff; color-scheme: light;
+  }
+  body { padding: 0; font-size: 11.5px; line-height: 1.35; background: #fff; }
+  .sheet { border: 0; padding: 0; gap: 9px; max-width: none; }
+  h1 { font-size: 22px; }
+  .head { grid-template-columns: minmax(0, 1fr) 150px; padding-bottom: 8px; }
+  .badge { width: 36px; height: 36px; font-size: 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .task { grid-template-columns: 36px minmax(0, 1fr); padding-top: 8px; }
+  .q { font-size: 12.5px; }
+  .meta { font-size: 10.5px; gap: 6px; }
+  .box { padding: 5px 8px; }
+  .given { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  summary::after { content: ""; }
+  .task, details { break-inside: avoid; }
+}
+</style>
+
+<main class="sheet">
+  <header class="head">
+    <div>
+      <p class="eyebrow">Геометрия · 10-сынып · Деңгейлік есептер</p>
+      <h1>Түзу мен жазықтықтың перпендикулярлығы</h1>
+      <div class="given"><b>Барлық есепте:</b> ABCD — квадрат, SA ⊥ (ABC).</div>
+      <div class="who"><span>Аты-жөні <i></i></span><span>Күні <i style="width:80px"></i></span></div>
+    </div>
+    <svg class="fig" viewBox="0 0 200 160" role="img" aria-label="SABCD пирамидасының сызбасы: SA жазықтыққа перпендикуляр">
+      <path class="h" d="M52 128 L82 98 M82 98 L152 98 M82 98 L52 20"/>
+      <path class="e" d="M52 20 L52 128 L132 128 L152 98 L52 20 L132 128 M52 20 L152 98"/>
+      <path class="h" d="M52 128 L152 98" style="stroke-dasharray:2 4"/>
+      <path class="m" d="M52 116 L64 116 L64 128"/>
+      <text x="38" y="18">S</text><text x="38" y="140">A</text><text x="130" y="145">B</text>
+      <text x="157" y="100">C</text><text x="68" y="94">D</text>
+      <text class="n" x="104" y="64">SC</text>
+    </svg>
+  </header>
+
+  <section class="task A">
+    <div class="badge" aria-hidden="true">А</div>
+    <div class="body">
+      <h2>А деңгейі <small>білу және қолдану · 3 ұпай</small></h2>
+      <p class="q">Квадраттың қабырғасы <em>4√2 см</em>, <em>SA = 6 см</em>. SC кесіндісінің ұзындығын тап.</p>
+      <div class="meta">
+        <div class="box"><h3>Бағалау критерийі</h3><ul>
+          <li>Диагональ AC табылды — 1</li>
+          <li>SA ⊥ AC екені негізделді — 1</li>
+          <li>Пифагор теоремасымен SC есептелді — 1</li></ul></div>
+        <div class="box"><h3>Сызба сипаттамасы</h3><p>Негізінде квадрат ABCD, A төбесінен жазықтыққа тік SA түсірілген. AC диагоналін жүргіз: SAC — тікбұрышты үшбұрыш, тік бұрышы A төбесінде, SC — гипотенуза.</p></div>
+      </div>
+      <div class="ans">Жауабы: <i></i> см</div>
+      <details><summary>Шешуін көру</summary><div class="sol">
+        <p>1) Квадраттың диагоналі: AC = a√2 = 4√2 · √2 = 8 см.</p>
+        <p>2) SA ⊥ (ABC), AC жазықтықта жатыр, сондықтан SA ⊥ AC, яғни ΔSAC тікбұрышты.</p>
+        <p>3) SC² = SA² + AC² = 36 + 64 = 100, SC = 10 см.</p>
+        <p class="r">Жауабы: 10 см.</p></div></details>
+    </div>
+  </section>
+
+  <section class="task B">
+    <div class="badge" aria-hidden="true">B</div>
+    <div class="body">
+      <h2>B деңгейі <small>түсіну және талдау · 4 ұпай</small></h2>
+      <p class="q">Квадраттың қабырғасы <em>6 см</em>, <em>SA = 8 см</em>. SB кесіндісінің ұзындығын тап.</p>
+      <div class="meta">
+        <div class="box"><h3>Бағалау критерийі</h3><ul>
+          <li>Сызба дұрыс салынды, өлшемдер қойылды — 1</li>
+          <li>SA ⊥ AB негізделді (AB ⊂ (ABC)) — 1</li>
+          <li>Пифагор теоремасы жазылды — 1</li>
+          <li>Есептеу мен жауап дұрыс — 1</li></ul></div>
+        <div class="box"><h3>Сызба сипаттамасы</h3><p>Квадрат ABCD мен тік SA. Тек SAB жазықтығын бөлек көрсет: A төбесінде тік бұрыш, катеттері SA = 8 және AB = 6, SB — гипотенуза.</p></div>
+      </div>
+      <div class="ans">Жауабы: <i></i> см</div>
+      <details><summary>Шешуін көру</summary><div class="sol">
+        <p>1) SA перпендикуляр (ABC) жазықтығына, ал AB осы жазықтықта жатыр, сондықтан SA ⊥ AB.</p>
+        <p>2) ΔSAB тікбұрышты: SB² = SA² + AB² = 64 + 36 = 100.</p>
+        <p class="r">SB = 10 см.</p></div></details>
+    </div>
+  </section>
+
+  <section class="task C">
+    <div class="badge" aria-hidden="true">C</div>
+    <div class="body">
+      <h2>C деңгейі <small>шығармашылық және дәлелдеу · 5 ұпай</small></h2>
+      <p class="q">Өз есебіңді құрастыр және шешуін дәлелде. Нұсқау:</p>
+      <ol class="cstep">
+        <li><b>Мәндерді таңда.</b> Қабырға a мен SA үшін Пифагор үштігін пайдалан (3–4–5, 5–12–13, 6–8–10), сонда жауап бүтін шығады.</li>
+        <li><b>Сұрақ қой.</b> SB, SC немесе SD ұзындығын сұра, не «BC ⊥ SB» екенін дәлелдеуді тапсыр.</li>
+        <li><b>Шешуін дәлелде.</b> Перпендикулярлықты негізде (SA ⊥ жазықтықтағы әр түзу), тікбұрышты үшбұрышты ата, есепте, нәтижені сызбамен тексер.</li>
+      </ol>
+      <div class="meta">
+        <div class="box"><h3>Бағалау критерийі</h3><ul>
+          <li>Есеп шартта берілген белгілерді сақтайды — 1</li>
+          <li>Сызба толық, тік бұрыштар белгіленген — 1</li>
+          <li>Перпендикулярлық себебімен негізделген — 2</li>
+          <li>Есептеу дұрыс, жауап тексерілген — 1</li></ul></div>
+        <div class="box"><h3>Сызба сипаттамасы</h3><p>Оқушы өзі салады: SA тік кесінді, негізінде квадрат ABCD, берілген ұзындықтар жазылған, тік бұрыштар белгіленген, қосымша кесінділер (AC, SB, SD) нұсқаумен сәйкес.</p></div>
+      </div>
+      <details><summary>Шешуін көру (үлгі)</summary><div class="sol">
+        <p><b>Есеп:</b> a = 5 см, SA = 12 см. SB табыңдар және BC ⊥ SB екенін дәлелдеңдер.</p>
+        <p>1) SA ⊥ (ABC), AB ⊂ (ABC) ⇒ SA ⊥ AB. SB² = 144 + 25 = 169, SB = 13 см.</p>
+        <p>2) BC ⊥ AB (квадрат) және BC ⊥ SA (SA ⊥ (ABC)). AB мен SA — (SAB) жазықтығындағы қиылысатын түзулер, сондықтан BC ⊥ (SAB).</p>
+        <p>3) SB ⊂ (SAB), демек BC ⊥ SB.</p>
+        <p class="r">Жауабы: SB = 13 см, BC ⊥ SB.</p></div></details>
+    </div>
+  </section>
+
+  <footer class="foot"><span>Ұпай: А — 3, B — 4, C — 5. Барлығы 12.</span><span>Ұсынылатын уақыт: 20 минут</span></footer>
+</main>
+
+</body></html>
